@@ -14,3 +14,4 @@ Server env (Vercel, server-side only, never in frontend or chat):
 `RELAYER_PRIVATE_KEY`, `VITE_RESCUE_RECEIPT_ADDRESS`.
 
 Built by Joshua.
+Receipts enabled 2026-12-23.
