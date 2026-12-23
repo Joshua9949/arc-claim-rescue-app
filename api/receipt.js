@@ -4,7 +4,7 @@ import { verifyReceiptToken } from "../lib/scan.js";
 
 const CONTRACT = process.env.VITE_RESCUE_RECEIPT_ADDRESS ||
   "0x17dd422e2d9119490d51080377dfbe064c2b5bfa";
-const RPC = process.env.ARC_TESTNET_RPC || "https://rpc.testnet.arc.network";
+const RPC = process.env.ARC_TESTNET_RPC || "https://rpc.testnet.arc.io";
 const ABI = [{
   type: "function", name: "recordScan", stateMutability: "nonpayable",
   inputs: [{ name: "resultHash", type: "bytes32" }, { name: "findsCount", type: "uint32" }],
