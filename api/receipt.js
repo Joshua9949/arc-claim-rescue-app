@@ -56,7 +56,8 @@ export default async function handler(req, res) {
       blockTimestamp: Number(block.timestamp),
     });
   } catch (e) {
-    console.error("[api/receipt]", e instanceof Error ? e.message : e);
-    return res.status(502).json({ error: "Receipt recording failed on Arc Testnet. Your scan results are unaffected." });
+    const detail = (e instanceof Error ? e.message : String(e)).slice(0, 300);
+    console.error("[api/receipt]", detail);
+    return res.status(502).json({ error: "Receipt recording failed on Arc Testnet. Your scan results are unaffected.", detail });
   }
 }
