@@ -46,7 +46,19 @@ export default async function handler(req, res) {
       address: CONTRACT, abi: ABI, functionName: "recordScan",
       args: [scanned, keccak256(stringToBytes(payload)), findsCount, totalMicro],
     });
-    const receipt = await pub.waitForTransactionReceipt({ hash: txHash, timeout: 60_000 });
+    // Bounded wait: Vercel function timeout can drop the response after the
+    // tx lands (seen 2026-12-25, receipt #6). Poll briefly; if not mined yet,
+    // return submitted + txHash instead of hanging until the platform kills us.
+    let receipt = null;
+    try {
+      receipt = await pub.waitForTransactionReceipt({ hash: txHash, timeout: 8_000, pollingInterval: 500 });
+    } catch { /* not mined within budget */ }
+    if (!receipt) {
+      return res.status(200).json({
+        status: "submitted", receiptId: null, txHash, contract: CONTRACT,
+        blockTimestamp: null,
+      });
+    }
     const block = await pub.getBlock({ blockNumber: receipt.blockNumber });
     let receiptId = null;
     for (const log of receipt.logs) {
